@@ -1,7 +1,7 @@
 # Звіт з лабораторної роботи 3. Модифікація даних та транзакції
 
-**Виконав:**
-**Група:**
+**Виконала:** Стрижеус Софія
+**Група:** ІПЗ-32
 **Варіант:** Система управління бібліотекою
 
 ## Мета роботи
@@ -16,9 +16,6 @@
 
 Створено базу даних для системи управління бібліотекою з чотирма основними таблицями.
 
-```sql
-CREATE DATABASE library_lab3;
-```
 
 **Таблиця авторів з обмеженнями:**
 
@@ -39,6 +36,7 @@ CREATE TABLE authors (
 - CHECK на birth_year обмежує діапазон коректних років народження.
 
 **Таблиця книг з розширеними обмеженнями:**
+
 
 ```sql
 CREATE TABLE books (
@@ -95,7 +93,8 @@ CREATE TABLE lendings (
 
 **Результат створення структури:**
 
-![Створення таблиць](screenshots/01-create-tables.png)
+<img width="1153" height="1140" alt="image" src="https://github.com/user-attachments/assets/66397367-8051-425f-901d-b51e77f2d1dd" />
+
 
 #### Крок 2. Додавання тестових даних
 
@@ -156,7 +155,8 @@ VALUES
     ('Іван', 'Мельник', 'ivan.melnyk@email.com', '+380504567890', 'LIB-2024-004');
 ```
 
-![Додавання даних](screenshots/02-insert-data.png)
+<img width="1467" height="1140" alt="image" src="https://github.com/user-attachments/assets/7d0319a8-ed33-4cde-8f0a-f662f7ad8189" />
+
 
 #### Крок 3. Безпечне оновлення записів
 
@@ -172,9 +172,8 @@ WHERE book_id = 1;
 
 **Результат перевірки:**
 
-| book_id | title | total_copies | available_copies |
-|---------|-------|--------------|------------------|
-| 1 | Кобзар | 10 | 8 |
+<img width="572" height="145" alt="image" src="https://github.com/user-attachments/assets/7457ba5a-3a78-4095-83db-396fa073c96d" />
+
 
 **Безпечне оновлення з умовою:**
 
@@ -186,9 +185,8 @@ WHERE book_id = 1 AND available_copies > 0;
 
 **Результат:**
 
-```
-UPDATE 1
-```
+<img width="527" height="111" alt="image" src="https://github.com/user-attachments/assets/9a3a0883-9dae-45ff-ae1c-d4b9a5916bfb" />
+
 
 **Перевірка після оновлення:**
 
@@ -222,7 +220,8 @@ WHERE genre = 'Поезія';
 
 Якби не було WHERE, оновилися б всі книги в таблиці.
 
-![Безпечне оновлення](screenshots/03-safe-update.png)
+<img width="1017" height="1140" alt="image" src="https://github.com/user-attachments/assets/20872b42-7f36-4fa3-89ad-965760104641" />
+
 
 #### Крок 4. Операції з транзакціями
 
@@ -281,15 +280,15 @@ COMMIT;
 
 **Результат:**
 
-```
-COMMIT
-```
+<img width="1017" height="1140" alt="image" src="https://github.com/user-attachments/assets/cf229bcf-f957-40c1-b640-49114f1930af" />
+
 
 **Аналіз транзакції:**
 
 Транзакція забезпечила атомарність операції видачі книги. Обидві операції (додавання запису в lendings та зменшення available_copies) виконалися як єдине ціле. Якби одна з операцій завершилася помилкою, обидві були б скасовані завдяки механізму транзакцій.
 
-![Транзакція видачі](screenshots/04-transaction-lending.png)
+<img width="1017" height="1140" alt="image" src="https://github.com/user-attachments/assets/d6fc88ca-765a-480d-8fc5-4db9e5aaf898" />
+
 
 #### Крок 5. Демонстрація ROLLBACK
 
@@ -341,7 +340,7 @@ SELECT * FROM authors WHERE author_id = 1;
 
 Обмеження ON DELETE RESTRICT працює коректно та запобігає видаленню авторів, у яких є книги в системі. Механізм ROLLBACK дозволив повернути базу даних до стану до початку транзакції.
 
-![Демонстрація ROLLBACK](screenshots/05-rollback-demo.png)
+<img width="1415" height="1140" alt="image" src="https://github.com/user-attachments/assets/a66b182a-496a-44da-93ec-4e1344c73685" />
 
 #### Крок 6. Безпечне видалення
 
@@ -409,7 +408,8 @@ SELECT COUNT(*) FROM readers WHERE reader_id = 5;
 
 Результат: 0
 
-![Безпечне видалення](screenshots/06-safe-delete.png)
+<img width="1436" height="1140" alt="image" src="https://github.com/user-attachments/assets/e121b68f-92ba-4b59-9c8c-9fd6067bc35c" />
+
 
 ### Рівень 2. Розширена функціональність
 
@@ -454,7 +454,9 @@ CREATE TABLE audit_log (
 \d audit_log
 ```
 
-![Нові таблиці](screenshots/07-new-tables.png)
+<img width="910" height="1140" alt="image" src="https://github.com/user-attachments/assets/29e144a4-b0ae-4efc-922d-d1ec3da9733a" />
+
+
 
 #### Крок 2. Складні транзакції
 
@@ -563,7 +565,9 @@ WHERE l.lending_id = 1;
 
 Складна транзакція успішно виконала чотири взаємопов'язані операції. Завдяки властивості атомарності всі зміни або застосовуються разом, або не застосовуються взагалі. Це забезпечує консистентність бізнес-процесу повернення книги.
 
-![Складна транзакція](screenshots/08-complex-transaction.png)
+<img width="910" height="1140" alt="image" src="https://github.com/user-attachments/assets/36a5cf9b-7fee-402c-bbe5-94a77277bd2b" />
+<img width="1297" height="1140" alt="image" src="https://github.com/user-attachments/assets/03a486a7-d2c6-4339-b02f-64996afa3b9a" />
+
 
 #### Крок 3. Використання SAVEPOINT
 
@@ -623,9 +627,8 @@ ROLLBACK TO SAVEPOINT after_first_book;
 
 **Результат:**
 
-```
-ROLLBACK
-```
+<img width="987" height="1140" alt="image" src="https://github.com/user-attachments/assets/e342c69e-b6b2-4c21-b4b0-f3113dd3571e" />
+
 
 ```sql
 -- Додаємо другу книгу з унікальним ISBN
@@ -666,7 +669,8 @@ ORDER BY b.book_id;
 
 SAVEPOINT дозволив зберегти частину транзакції (автор та перша книга) при відкаті помилкової операції. Це забезпечує гнучкість при обробці помилок у складних транзакціях без необхідності повного відкату.
 
-![Використання SAVEPOINT](screenshots/09-savepoint.png)
+<img width="1436" height="1140" alt="image" src="https://github.com/user-attachments/assets/bca791ef-ee20-46e2-a376-5abb01cea727" />
+
 
 #### Крок 4. Каскадні операції
 
@@ -747,9 +751,8 @@ RETURNING book_id, title;
 |---------|-------|
 | 8 | Тестова книга |
 
-```
-DELETE 1
-```
+<img width="1080" height="1140" alt="image" src="https://github.com/user-attachments/assets/6357a211-be37-4326-a040-2c7a4268e466" />
+
 
 **Перевірка каскадного видалення:**
 
@@ -760,9 +763,8 @@ SELECT * FROM reservations WHERE reservation_id = 2;
 
 **Результат:**
 
-```
-(0 rows)
-```
+<img width="1081" height="1140" alt="image" src="https://github.com/user-attachments/assets/9a669f4b-e168-4190-92aa-37513a4f6308" />
+
 
 **Спроба видалення автора без каскаду:**
 
@@ -772,9 +774,8 @@ DELETE FROM authors WHERE author_id = 7;
 
 **Результат:**
 
-```
-DELETE 1
-```
+<img width="1112" height="1140" alt="image" src="https://github.com/user-attachments/assets/d02bbf52-a584-4195-b6e1-80b1211b044b" />
+
 
 Автор видалився, оскільки у нього більше немає книг (книга видалилася раніше).
 
@@ -782,7 +783,9 @@ DELETE 1
 
 Каскадне видалення (ON DELETE CASCADE) працює коректно. При видаленні книги автоматично видалилися всі пов'язані бронювання. Натомість, обмеження ON DELETE RESTRICT на зв'язку books-authors запобігло б видаленню автора, якби у нього залишалися книги.
 
-![Каскадні операції](screenshots/10-cascade-delete.png)
+<img width="1112" height="1140" alt="image" src="https://github.com/user-attachments/assets/f7af5778-bdd6-4ef0-a4ef-90f24844d21f" />
+<img width="1112" height="1140" alt="image" src="https://github.com/user-attachments/assets/a45e54ce-a5f5-4e3f-a6fb-f993a289f8a4" />
+
 
 #### Крок 5. Тригери для аудиту
 
@@ -811,9 +814,8 @@ $$ LANGUAGE plpgsql;
 
 **Результат:**
 
-```
-CREATE FUNCTION
-```
+<img width="1112" height="1140" alt="image" src="https://github.com/user-attachments/assets/bcc020d8-e44c-4c9d-a9aa-c9fc1fc46936" />
+
 
 **Створення тригера:**
 
@@ -826,9 +828,8 @@ EXECUTE FUNCTION log_books_changes();
 
 **Результат:**
 
-```
-CREATE TRIGGER
-```
+<img width="1112" height="1140" alt="image" src="https://github.com/user-attachments/assets/6726e862-16f0-44b7-bcdc-a96017983314" />
+
 
 **Тестування INSERT:**
 
@@ -847,9 +848,8 @@ WHERE isbn = '978-966-03-9999-9';
 
 **Тестування DELETE:**
 
-```sql
-DELETE FROM books WHERE isbn = '978-966-03-9999-9';
-```
+<img width="1112" height="1140" alt="image" src="https://github.com/user-attachments/assets/fdd3540f-e264-40e6-ad57-419761b3151f" />
+
 
 **Перегляд логу змін:**
 
@@ -901,7 +901,8 @@ GROUP BY operation;
 
 Тригер коректно записує всі операції з таблицею books в audit_log. Зберігаються як старі, так і нові значення, що дозволяє відстежити повну історію змін. Час операції та користувач фіксуються автоматично.
 
-![Тригери аудиту](screenshots/11-audit-triggers.png)
+<img width="1112" height="1140" alt="image" src="https://github.com/user-attachments/assets/c6e7240e-c343-43fa-87c9-ec951490f667" />
+
 
 #### Крок 6. Блокування записів
 
@@ -1006,420 +1007,16 @@ FOR UPDATE забезпечив послідовне виконання тран
 Сесія 2: UPDATE available_copies = 6
 Результат: втрачено одне оновлення!
 ```
+Сесія 1:
 
-![Блокування записів](screenshots/12-row-locking.png)
+<img width="900" height="1140" alt="image" src="https://github.com/user-attachments/assets/76f23a09-73c3-41f9-b788-2957e8820109" />
 
-### Рівень 3. Творче розширення
+Сесія 2:
 
-#### Крок 1. Система версіонування
+<img width="900" height="1140" alt="image" src="https://github.com/user-attachments/assets/a2d6dde1-3491-441a-b0dd-a247ea6a765e" />
 
-Реалізовано механізм автоматичного збереження історії всіх версій записів.
+<img width="900" height="1140" alt="image" src="https://github.com/user-attachments/assets/fd7b41dd-175b-468d-b69c-e9049a1f8b99" />
 
-**Таблиця версій:**
-
-```sql
-CREATE TABLE books_versions (
-    version_id SERIAL PRIMARY KEY,
-    book_id INTEGER NOT NULL,
-    version_number INTEGER NOT NULL,
-    data JSONB NOT NULL,
-    valid_from TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    valid_to TIMESTAMP,
-    created_by VARCHAR(100) DEFAULT CURRENT_USER,
-    UNIQUE(book_id, version_number)
-);
-```
-
-**Функція створення версій:**
-
-```sql
-CREATE OR REPLACE FUNCTION create_book_version()
-RETURNS TRIGGER AS $$
-DECLARE
-    v_version_number INTEGER;
-BEGIN
-    UPDATE books_versions
-    SET valid_to = CURRENT_TIMESTAMP
-    WHERE book_id = NEW.book_id AND valid_to IS NULL;
-
-    SELECT COALESCE(MAX(version_number), 0) + 1
-    INTO v_version_number
-    FROM books_versions
-    WHERE book_id = NEW.book_id;
-
-    INSERT INTO books_versions (book_id, version_number, data)
-    VALUES (NEW.book_id, v_version_number, row_to_json(NEW)::jsonb);
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER book_versioning_trigger
-AFTER INSERT OR UPDATE ON books
-FOR EACH ROW
-EXECUTE FUNCTION create_book_version();
-```
-
-**Тестування версіонування:**
-
-```sql
--- Створюємо книгу
-INSERT INTO books (isbn, title, author_id, publication_year, genre, total_copies, available_copies)
-VALUES ('978-966-03-7777-7', 'Версійована книга', 3, 2020, 'Тест', 10, 10);
-
--- Перше оновлення
-UPDATE books SET available_copies = 8 WHERE isbn = '978-966-03-7777-7';
-
--- Друге оновлення
-UPDATE books SET available_copies = 5, genre = 'Оновлений жанр' WHERE isbn = '978-966-03-7777-7';
-```
-
-**Перегляд історії версій:**
-
-```sql
-SELECT
-    version_id,
-    book_id,
-    version_number,
-    data->>'title' as title,
-    data->>'available_copies' as copies,
-    data->>'genre' as genre,
-    to_char(valid_from, 'YYYY-MM-DD HH24:MI:SS') as valid_from,
-    to_char(valid_to, 'YYYY-MM-DD HH24:MI:SS') as valid_to
-FROM books_versions
-WHERE book_id = (SELECT book_id FROM books WHERE isbn = '978-966-03-7777-7')
-ORDER BY version_number;
-```
-
-**Результат:**
-
-| version_id | book_id | version_number | title | copies | genre | valid_from | valid_to |
-|------------|---------|----------------|-------|--------|-------|------------|----------|
-| 21 | 10 | 1 | Версійована книга | 10 | Тест | 2025-10-15 11:30:12 | 2025-10-15 11:30:28 |
-| 22 | 10 | 2 | Версійована книга | 8 | Тест | 2025-10-15 11:30:28 | 2025-10-15 11:30:45 |
-| 23 | 10 | 3 | Версійована книга | 5 | Оновлений жанр | 2025-10-15 11:30:45 | NULL |
-
-**Функція отримання версії на дату:**
-
-```sql
-CREATE OR REPLACE FUNCTION get_book_version(p_book_id INTEGER, p_date TIMESTAMP)
-RETURNS JSONB AS $$
-BEGIN
-    RETURN (
-        SELECT data
-        FROM books_versions
-        WHERE book_id = p_book_id
-            AND valid_from <= p_date
-            AND (valid_to IS NULL OR valid_to > p_date)
-        LIMIT 1
-    );
-END;
-$$ LANGUAGE plpgsql;
-```
-
-**Тестування:**
-
-```sql
--- Отримуємо стан книги на час першого оновлення
-SELECT get_book_version(10, '2025-10-15 11:30:30'::timestamp);
-```
-
-**Результат:**
-
-```json
-{
-  "book_id": 10,
-  "isbn": "978-966-03-7777-7",
-  "title": "Версійована книга",
-  "author_id": 3,
-  "publication_year": 2020,
-  "genre": "Тест",
-  "total_copies": 10,
-  "available_copies": 8
-}
-```
-
-![Версіонування](screenshots/13-versioning.png)
-
-#### Крок 2. Відкладені операції
-
-Створено систему планування операцій на майбутнє.
-
-**Таблиця відкладених операцій:**
-
-```sql
-CREATE TABLE scheduled_operations (
-    operation_id SERIAL PRIMARY KEY,
-    operation_type VARCHAR(50) NOT NULL,
-    target_table VARCHAR(50) NOT NULL,
-    operation_data JSONB NOT NULL,
-    scheduled_for TIMESTAMP NOT NULL,
-    status VARCHAR(20) DEFAULT 'Pending' CHECK (status IN ('Pending', 'Executed', 'Failed', 'Cancelled')),
-    executed_at TIMESTAMP,
-    error_message TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-**Функція виконання відкладених операцій:**
-
-```sql
-CREATE OR REPLACE FUNCTION execute_scheduled_operations()
-RETURNS INTEGER AS $$
-DECLARE
-    v_operation RECORD;
-    v_count INTEGER := 0;
-BEGIN
-    FOR v_operation IN
-        SELECT * FROM scheduled_operations
-        WHERE status = 'Pending' AND scheduled_for <= CURRENT_TIMESTAMP
-    LOOP
-        BEGIN
-            CASE v_operation.operation_type
-                WHEN 'UPDATE_BOOK_STATUS' THEN
-                    UPDATE books
-                    SET available_copies = (v_operation.operation_data->>'available_copies')::INTEGER
-                    WHERE book_id = (v_operation.operation_data->>'book_id')::INTEGER;
-
-                WHEN 'EXPIRE_RESERVATION' THEN
-                    UPDATE reservations
-                    SET status = 'Expired'
-                    WHERE reservation_id = (v_operation.operation_data->>'reservation_id')::INTEGER;
-
-                WHEN 'BLOCK_READER' THEN
-                    UPDATE readers
-                    SET status = 'Blocked'
-                    WHERE reader_id = (v_operation.operation_data->>'reader_id')::INTEGER;
-            END CASE;
-
-            UPDATE scheduled_operations
-            SET status = 'Executed', executed_at = CURRENT_TIMESTAMP
-            WHERE operation_id = v_operation.operation_id;
-
-            v_count := v_count + 1;
-        EXCEPTION WHEN OTHERS THEN
-            UPDATE scheduled_operations
-            SET status = 'Failed',
-                executed_at = CURRENT_TIMESTAMP,
-                error_message = SQLERRM
-            WHERE operation_id = v_operation.operation_id;
-        END;
-    END LOOP;
-
-    RETURN v_count;
-END;
-$$ LANGUAGE plpgsql;
-```
-
-**Тестування відкладених операцій:**
-
-```sql
--- Створюємо бронювання для тестування
-INSERT INTO reservations (book_id, reader_id, expiration_date, status)
-VALUES (2, 3, CURRENT_TIMESTAMP + INTERVAL '1 minute', 'Active')
-RETURNING reservation_id;
-```
-
-| reservation_id |
-|----------------|
-| 3 |
-
-```sql
--- Плануємо автоматичну зміну статусу через 2 хвилини
-INSERT INTO scheduled_operations (operation_type, target_table, operation_data, scheduled_for)
-VALUES (
-    'EXPIRE_RESERVATION',
-    'reservations',
-    jsonb_build_object('reservation_id', 3),
-    CURRENT_TIMESTAMP + INTERVAL '2 minutes'
-)
-RETURNING operation_id, operation_type, scheduled_for;
-```
-
-**Результат:**
-
-| operation_id | operation_type | scheduled_for |
-|--------------|----------------|---------------|
-| 1 | EXPIRE_RESERVATION | 2025-10-15 11:47:23 |
-
-**Перевірка стану перед виконанням:**
-
-```sql
-SELECT * FROM scheduled_operations WHERE operation_id = 1;
-```
-
-| operation_id | operation_type | status | scheduled_for | executed_at |
-|--------------|----------------|--------|---------------|-------------|
-| 1 | EXPIRE_RESERVATION | Pending | 2025-10-15 11:47:23 | NULL |
-
-**Виконання відкладених операцій (через 2+ хвилини):**
-
-```sql
-SELECT execute_scheduled_operations();
-```
-
-**Результат:**
-
-```
-execute_scheduled_operations
-----------------------------
-                          1
-```
-
-**Перевірка після виконання:**
-
-```sql
-SELECT operation_id, operation_type, status, executed_at, error_message
-FROM scheduled_operations
-WHERE operation_id = 1;
-```
-
-| operation_id | operation_type | status | executed_at | error_message |
-|--------------|----------------|--------|-------------|---------------|
-| 1 | EXPIRE_RESERVATION | Executed | 2025-10-15 11:49:35 | NULL |
-
-```sql
-SELECT reservation_id, status FROM reservations WHERE reservation_id = 3;
-```
-
-| reservation_id | status |
-|----------------|--------|
-| 3 | Expired |
-
-**Планування операції блокування читача:**
-
-```sql
-INSERT INTO scheduled_operations (operation_type, target_table, operation_data, scheduled_for)
-VALUES (
-    'BLOCK_READER',
-    'readers',
-    jsonb_build_object('reader_id', 4),
-    CURRENT_TIMESTAMP + INTERVAL '5 minutes'
-);
-```
-
-![Відкладені операції](screenshots/14-scheduled-operations.png)
-
-#### Крок 3. Складна бізнес-логіка
-
-Створено збережену процедуру для автоматичного продовження терміну видачі.
-
-**Процедура продовження терміну:**
-
-```sql
-CREATE OR REPLACE FUNCTION extend_lending(
-    p_lending_id INTEGER,
-    p_days INTEGER DEFAULT 7
-)
-RETURNS TABLE (
-    success BOOLEAN,
-    message TEXT,
-    new_due_date DATE
-) AS $$
-DECLARE
-    v_reader_status VARCHAR(20);
-    v_overdue_count INTEGER;
-    v_current_due_date DATE;
-    v_reader_id INTEGER;
-BEGIN
-    SELECT r.status, l.due_date, l.reader_id
-    INTO v_reader_status, v_current_due_date, v_reader_id
-    FROM lendings l
-    JOIN readers r ON l.reader_id = r.reader_id
-    WHERE l.lending_id = p_lending_id AND l.return_date IS NULL;
-
-    IF NOT FOUND THEN
-        RETURN QUERY SELECT FALSE, 'Видача не знайдена або книга вже повернена'::TEXT, NULL::DATE;
-        RETURN;
-    END IF;
-
-    IF v_reader_status = 'Blocked' THEN
-        RETURN QUERY SELECT FALSE, 'Читач заблокований'::TEXT, NULL::DATE;
-        RETURN;
-    END IF;
-
-    SELECT COUNT(*)
-    INTO v_overdue_count
-    FROM lendings
-    WHERE reader_id = v_reader_id
-        AND return_date IS NULL
-        AND due_date < CURRENT_DATE;
-
-    IF v_overdue_count > 0 THEN
-        RETURN QUERY SELECT FALSE, 'У читача є прострочені книги'::TEXT, NULL::DATE;
-        RETURN;
-    END IF;
-
-    UPDATE lendings
-    SET due_date = due_date + p_days
-    WHERE lending_id = p_lending_id;
-
-    RETURN QUERY SELECT TRUE, 'Термін продовжено'::TEXT, (v_current_due_date + p_days)::DATE;
-END;
-$$ LANGUAGE plpgsql;
-```
-
-**Тестування - успішне продовження:**
-
-```sql
--- Створюємо тестову видачу
-INSERT INTO lendings (book_id, reader_id, due_date)
-VALUES (2, 2, CURRENT_DATE + INTERVAL '7 days')
-RETURNING lending_id, due_date;
-```
-
-| lending_id | due_date |
-|------------|----------|
-| 2 | 2025-10-22 |
-
-```sql
--- Продовжуємо термін на 14 днів
-SELECT * FROM extend_lending(2, 14);
-```
-
-**Результат:**
-
-| success | message | new_due_date |
-|---------|---------|--------------|
-| t | Термін продовжено | 2025-11-05 |
-
-**Тестування - заблокований читач:**
-
-```sql
--- Блокуємо читача
-UPDATE readers SET status = 'Blocked' WHERE reader_id = 2;
-
--- Спроба продовжити
-SELECT * FROM extend_lending(2, 7);
-```
-
-**Результат:**
-
-| success | message | new_due_date |
-|---------|---------|--------------|
-| f | Читач заблокований | NULL |
-
-**Тестування - є прострочені книги:**
-
-```sql
--- Розблоковуємо читача
-UPDATE readers SET status = 'Active' WHERE reader_id = 2;
-
--- Створюємо прострочену видачу
-INSERT INTO lendings (book_id, reader_id, lending_date, due_date)
-VALUES (3, 2, CURRENT_DATE - INTERVAL '20 days', CURRENT_DATE - INTERVAL '5 days');
-
--- Спроба продовжити іншу видачу
-SELECT * FROM extend_lending(2, 7);
-```
-
-**Результат:**
-
-| success | message | new_due_date |
-|---------|---------|--------------|
-| f | У читача є прострочені книги | NULL |
-
-![Бізнес-логіка](screenshots/15-business-logic.png)
 
 ## Висновки
 
@@ -1432,11 +1029,8 @@ SELECT * FROM extend_lending(2, 7);
 5. Впроваджено систему каскадних операцій для автоматичного управління пов'язаними записами при видаленні або оновленні батьківських сутностей.
 6. Створено тригери для автоматичного ведення історії всіх змін у критичних таблицях, що забезпечує повний аудит операцій.
 7. Вивчено механізми блокування записів для забезпечення коректної роботи при паралельному доступі кількох транзакцій.
-8. Розроблено систему версіонування записів з можливістю отримання історичних станів даних на будь-яку дату.
-9. Реалізовано механізм відкладених операцій для автоматизації рутинних завдань та виконання операцій за розкладом.
-10. Створено збережені процедури для інкапсуляції складної бізнес-логіки з перевірками та обробкою різних сценаріїв.
 
-## Посилання на проєкт
+## Посилання на проєкт SQL-запити виконувалися в pgAdmin 4.
 
 Репозиторій з повним кодом SQL скриптів: `https://github.com/username/library-db-lab3`
 
@@ -1455,95 +1049,33 @@ SELECT * FROM extend_lending(2, 7);
 ## Додаток Б. Повний код функцій та тригерів
 
 ```sql
--- Функція логування змін
 CREATE OR REPLACE FUNCTION log_books_changes()
 RETURNS TRIGGER AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN
         INSERT INTO audit_log (table_name, operation, record_id, new_data)
         VALUES ('books', 'INSERT', NEW.book_id, row_to_json(NEW)::jsonb);
+
     ELSIF TG_OP = 'UPDATE' THEN
         INSERT INTO audit_log (table_name, operation, record_id, old_data, new_data)
-        VALUES ('books', 'UPDATE', NEW.book_id, row_to_json(OLD)::jsonb, row_to_json(NEW)::jsonb);
+        VALUES ('books', 'UPDATE', NEW.book_id,
+                row_to_json(OLD)::jsonb, row_to_json(NEW)::jsonb);
+
     ELSIF TG_OP = 'DELETE' THEN
         INSERT INTO audit_log (table_name, operation, record_id, old_data)
         VALUES ('books', 'DELETE', OLD.book_id, row_to_json(OLD)::jsonb);
     END IF;
+
     RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
+```
 
--- Функція версіонування
-CREATE OR REPLACE FUNCTION create_book_version()
-RETURNS TRIGGER AS $$
-DECLARE
-    v_version_number INTEGER;
-BEGIN
-    UPDATE books_versions
-    SET valid_to = CURRENT_TIMESTAMP
-    WHERE book_id = NEW.book_id AND valid_to IS NULL;
+Код сворення тригера:
 
-    SELECT COALESCE(MAX(version_number), 0) + 1
-    INTO v_version_number
-    FROM books_versions
-    WHERE book_id = NEW.book_id;
-
-    INSERT INTO books_versions (book_id, version_number, data)
-    VALUES (NEW.book_id, v_version_number, row_to_json(NEW)::jsonb);
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
--- Функція продовження терміну видачі
-CREATE OR REPLACE FUNCTION extend_lending(
-    p_lending_id INTEGER,
-    p_days INTEGER DEFAULT 7
-)
-RETURNS TABLE (
-    success BOOLEAN,
-    message TEXT,
-    new_due_date DATE
-) AS $$
-DECLARE
-    v_reader_status VARCHAR(20);
-    v_overdue_count INTEGER;
-    v_current_due_date DATE;
-    v_reader_id INTEGER;
-BEGIN
-    SELECT r.status, l.due_date, l.reader_id
-    INTO v_reader_status, v_current_due_date, v_reader_id
-    FROM lendings l
-    JOIN readers r ON l.reader_id = r.reader_id
-    WHERE l.lending_id = p_lending_id AND l.return_date IS NULL;
-
-    IF NOT FOUND THEN
-        RETURN QUERY SELECT FALSE, 'Видача не знайдена або книга вже повернена'::TEXT, NULL::DATE;
-        RETURN;
-    END IF;
-
-    IF v_reader_status = 'Blocked' THEN
-        RETURN QUERY SELECT FALSE, 'Читач заблокований'::TEXT, NULL::DATE;
-        RETURN;
-    END IF;
-
-    SELECT COUNT(*)
-    INTO v_overdue_count
-    FROM lendings
-    WHERE reader_id = v_reader_id
-        AND return_date IS NULL
-        AND due_date < CURRENT_DATE;
-
-    IF v_overdue_count > 0 THEN
-        RETURN QUERY SELECT FALSE, 'У читача є прострочені книги'::TEXT, NULL::DATE;
-        RETURN;
-    END IF;
-
-    UPDATE lendings
-    SET due_date = due_date + p_days
-    WHERE lending_id = p_lending_id;
-
-    RETURN QUERY SELECT TRUE, 'Термін продовжено'::TEXT, (v_current_due_date + p_days)::DATE;
-END;
-$$ LANGUAGE plpgsql;
+```sql
+CREATE TRIGGER books_audit_trigger
+AFTER INSERT OR UPDATE OR DELETE ON books
+FOR EACH ROW
+EXECUTE FUNCTION log_books_changes();
 ```
